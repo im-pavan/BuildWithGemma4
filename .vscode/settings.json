@@ -1,0 +1,8 @@
+{
+  "[markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "ollama.server": "http://localhost:11434",
+  "ollama.model": "gemma2:12b",
+  "chat.ollama.enabled": true
+}

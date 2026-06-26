@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "skills": {
+    "deploy-to-verfrom fastapi import FastAPI
+from core.engine import NumerologyEngine
+
+app = FastAPI(title="Astrology & Numerology API")
+
+@app.get("/")
+def read_root():
+    return {"message": "Welcome to the Astrology and Numerology API. Connect your front-end here."}
+
+@app.get("/calculate/{birth_date}")
+async def calculate_profile(birth_date: str):
+    """
+    Input: A string like '19900520'
+    Output: Life Path number and a short description
+    """
+    lp = NumerologyEngine.calculate_life_path(birth_date)
+    description = NumerologyEngine.get_personality_traits(lp)
+    
+    return {
+        "birth_date": birth_date,
+        "life_path": lp,
+        "trait_description": description
+    }cel": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/deploy-to-vercel/SKILL.md",
+      "computedHash": "03e0eaaa9bf13ba1e7ffa387f5893de6f324c0868c627001f179395a8feaa7c9"
+    },
+    "python-design-patterns": {
+      "source": "wshobson/agents",
+      "sourceType": "github",
+      "skillPath": "plugins/python-development/skills/python-design-patterns/SKILL.md",
+      "computedHash": "593f109cffd8f81019e364102ee239053c7f4477c8ad901b9551fc4afaf22bd0"
+    }
+  }
+}

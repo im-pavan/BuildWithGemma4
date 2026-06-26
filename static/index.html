@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellaris - Cosmic Astrology & Numerology Portal</title>
+    <!-- Google Fonts: Cinzel for headers, Montserrat for text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+    <div class="nebula"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-om logo-icon"></i>
+                <h1>Stellaris</h1>
+            </div>
+            <p class="tagline">Unlock the Secrets of the Stars & Numbers</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="profile-tab">
+                <i class="fa-solid fa-chart-pie"></i> Cosmic Profile
+            </button>
+            <button class="tab-btn" data-tab="compatibility-tab">
+                <i class="fa-solid fa-heart-pulse"></i> Synastry Compatibility
+            </button>
+            <button class="tab-btn" data-tab="kundali-tab">
+                <i class="fa-solid fa-dharmachakra"></i> Vedic Kundali
+            </button>
+        </div>
+
+        <!-- Main Content Area -->
+        <main class="content">
+            <!-- Profile Tab -->
+            <section id="profile-tab" class="tab-content active">
+                <div class="glass-card form-card">
+                    <h2>Discover Your Destiny</h2>
+                    <p class="form-desc">Enter your birth date to reveal your astrological sun sign, Chinese zodiac animal, and life path numerology.</p>
+                    <form id="profile-form">
+                        <div class="input-group">
+                            <label for="birth-date"><i class="fa-solid fa-calendar-days"></i> Birth Date</label>
+                            <input type="date" id="birth-date" required>
+                        </div>
+                        <button type="submit" class="btn-cosmic">
+                            <span>Cast Chart</span> <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Profile Result Container -->
+                <div id="profile-result" class="result-container hidden">
+                    <!-- Date Header -->
+                    <div class="profile-header-card glass-card">
+                        <span class="cosmic-date-badge" id="res-birth-date"></span>
+                        <h3 id="res-header-title">Your Cosmic Alignment</h3>
+                    </div>
+
+                    <div class="grid-layout">
+                        <!-- Sun Sign Card -->
+                        <div class="glass-card zodiac-card">
+                            <div class="card-header">
+                                <i class="fa-solid fa-sun-plant-wilt header-icon"></i>
+                                <h3>Astrology Sun Sign</h3>
+                            </div>
+                            <div class="zodiac-hero">
+                                <div class="zodiac-glyph" id="res-zodiac-glyph"></div>
+                                <h2 id="res-zodiac-name"></h2>
+                                <span class="zodiac-dates" id="res-zodiac-dates"></span>
+                            </div>
+                            <p class="zodiac-desc" id="res-zodiac-desc"></p>
+                            <div class="tags-container">
+                                <div class="tag"><strong>Element:</strong> <span id="res-element"></span></div>
+                                <div class="tag"><strong>Ruler:</strong> <span id="res-ruler"></span></div>
+                                <div class="tag"><strong>Modality:</strong> <span id="res-modality"></span></div>
+                            </div>
+                            <div class="traits-section">
+                                <h4>Strengths</h4>
+                                <div class="tag-list" id="res-strengths"></div>
+                                <h4>Challenges</h4>
+                                <div class="tag-list" id="res-weaknesses"></div>
+                            </div>
+                        </div>
+
+                        <!-- Life Path Card -->
+                        <div class="glass-card numerology-card">
+                            <div class="card-header">
+                                <i class="fa-solid fa-infinity header-icon"></i>
+                                <h3>Life Path Numerology</h3>
+                            </div>
+                            <div class="num-hero">
+                                <div class="num-circle">
+                                    <span id="res-lifepath-num"></span>
+                                </div>
+                                <h2 id="res-lifepath-name"></h2>
+                            </div>
+                            <p class="num-desc" id="res-lifepath-desc"></p>
+                            
+                            <hr class="card-divider">
+
+                            <div class="extra-numbers">
+                                <div class="num-stat">
+                                    <span class="stat-val" id="res-birthday-num"></span>
+                                    <span class="stat-lbl">Birth Day Number</span>
+                                </div>
+                                <div class="num-stat">
+                                    <span class="stat-val" id="res-attitude-num"></span>
+                                    <span class="stat-lbl">Attitude Number</span>
+                                </div>
+                                <div class="num-stat highlight">
+                                    <span class="stat-val" id="res-personal-year"></span>
+                                    <span class="stat-lbl">Personal Year (<span id="res-py-year"></span>)</span>
+                                </div>
+                            </div>
+                            <p class="personal-year-desc" id="res-personal-year-desc"></p>
+                        </div>
+
+                        <!-- Chinese Zodiac & Lucky Elements -->
+                        <div class="glass-card chinese-card col-span-2">
+                            <div class="grid-sub-layout">
+                                <!-- Chinese Zodiac -->
+                                <div class="chinese-zodiac-section">
+                                    <div class="card-header">
+                                        <i class="fa-solid fa-dragon header-icon"></i>
+                                        <h3>Chinese Zodiac</h3>
+                                    </div>
+                                    <div class="cz-hero">
+                                        <div class="cz-character" id="res-cz-glyph"></div>
+                                        <h2 id="res-cz-name"></h2>
+                                        <span class="cz-element" id="res-cz-element"></span>
+                                    </div>
+                                    <p class="cz-desc" id="res-cz-desc"></p>
+                                    <div class="traits-section">
+                                        <h4>Traits</h4>
+                                        <div class="tag-list" id="res-cz-traits"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Lucky Items -->
+                                <div class="lucky-items-section">
+                                    <div class="card-header">
+                                        <i class="fa-solid fa-gem header-icon"></i>
+                                        <h3>Lucky & Astral Alignments</h3>
+                                    </div>
+                                    <ul class="lucky-list">
+                                        <li>
+                                            <i class="fa-solid fa-dice"></i>
+                                            <div>
+                                                <strong>Lucky Numbers</strong>
+                                                <p id="res-lucky-nums"></p>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-palette"></i>
+                                            <div>
+                                                <strong>Lucky Colors</strong>
+                                                <p id="res-lucky-colors"></p>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-gem"></i>
+                                            <div>
+                                                <strong>Sacred Gemstone</strong>
+                                                <p id="res-gemstone"></p>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-clover"></i>
+                                            <div>
+                                                <strong>Sacred Flower</strong>
+                                                <p id="res-flower"></p>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Compatibility Tab -->
+            <section id="compatibility-tab" class="tab-content">
+                <div class="glass-card form-card">
+                    <h2>Synastry & Harmony Calculator</h2>
+                    <p class="form-desc">Uncover the energetic chemistry between two souls by calculating their shared astrological elements and numerological resonance.</p>
+                    <form id="compatibility-form">
+                        <div class="dual-inputs">
+                            <div class="input-group">
+                                <label for="comp-date1"><i class="fa-solid fa-user-heart"></i> First Birth Date</label>
+                                <input type="date" id="comp-date1" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="comp-date2"><i class="fa-solid fa-user-heart"></i> Second Birth Date</label>
+                                <input type="date" id="comp-date2" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-cosmic">
+                            <span>Check Chemistry</span> <i class="fa-solid fa-heart-circle-bolt"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Compatibility Result Container -->
+                <div id="comp-result" class="result-container hidden">
+                    <div class="glass-card comp-summary-card">
+                        <div class="comp-header">
+                            <h3 id="res-comp-category"></h3>
+                            <p class="comp-subtitle">Synastry Connection Analysis</p>
+                        </div>
+                        <div class="comp-layout">
+                            <!-- Circular Score -->
+                            <div class="score-circle-container">
+                                <div class="score-circle">
+                                    <svg>
+                                        <circle cx="85" cy="85" r="75"></circle>
+                                        <circle cx="85" cy="85" r="75" id="res-comp-circle-fill"></circle>
+                                    </svg>
+                                    <div class="score-text">
+                                        <span id="res-comp-score"></span>
+                                        <span class="percent">%</span>
+                                    </div>
+                                </div>
+                                <span class="score-label">Harmony Index</span>
+                            </div>
+
+                            <!-- Explanation -->
+                            <div class="comp-explanation">
+                                <div class="comp-partners">
+                                    <div class="partner">
+                                        <span class="partner-symbol" id="res-comp-p1-sign"></span>
+                                        <span class="partner-details" id="res-comp-p1-details"></span>
+                                    </div>
+                                    <i class="fa-solid fa-bolt-lightning comp-bolt"></i>
+                                    <div class="partner">
+                                        <span class="partner-symbol" id="res-comp-p2-sign"></span>
+                                        <span class="partner-details" id="res-comp-p2-details"></span>
+                                    </div>
+                                </div>
+                                <p class="comp-desc-text" id="res-comp-desc"></p>
+                            </div>
+                        </div>
+
+                        <hr class="card-divider">
+
+                        <!-- Breakdowns -->
+                        <div class="comp-breakdown">
+                            <div class="breakdown-item">
+                                <div class="bd-info">
+                                    <span><i class="fa-solid fa-sun-plant-wilt"></i> Astrological Synergy</span>
+                                    <span id="res-comp-astro-pct"></span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="res-comp-astro-fill"></div>
+                                </div>
+                            </div>
+                            <div class="breakdown-item">
+                                <div class="bd-info">
+                                    <span><i class="fa-solid fa-infinity"></i> Numerological Resonance</span>
+                                    <span id="res-comp-num-pct"></span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="res-comp-num-fill"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Vedic Kundali Tab -->
+            <section id="kundali-tab" class="tab-content">
+                <div class="glass-card form-card">
+                    <h2>Vedic Janma Kundali</h2>
+                    <p class="form-desc">Cast your Hindu birth chart (D-1 Lagna Chart), calculate planetary positions in Sidereal signs (Nirayana), and find your lunar birth Nakshatra.</p>
+                    <form id="kundali-form">
+                        <div class="dual-inputs">
+                            <div class="input-group">
+                                <label for="k-date"><i class="fa-solid fa-calendar-days"></i> Birth Date</label>
+                                <input type="date" id="k-date" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="k-time"><i class="fa-solid fa-clock"></i> Birth Time</label>
+                                <input type="time" id="k-time" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="k-location-select"><i class="fa-solid fa-location-dot"></i> Birth Location</label>
+                            <select id="k-location-select" class="styled-select" required>
+                                <option value="New Delhi">New Delhi, India (GMT+5.5)</option>
+                                <option value="Mumbai">Mumbai, India (GMT+5.5)</option>
+                                <option value="Bengaluru">Bengaluru, India (GMT+5.5)</option>
+                                <option value="Chennai">Chennai, India (GMT+5.5)</option>
+                                <option value="Kolkata">Kolkata, India (GMT+5.5)</option>
+                                <option value="Hyderabad">Hyderabad, India (GMT+5.5)</option>
+                                <option value="Pune">Pune, India (GMT+5.5)</option>
+                                <option value="Ahmedabad">Ahmedabad, India (GMT+5.5)</option>
+                                <option value="Jaipur">Jaipur, India (GMT+5.5)</option>
+                                <option value="London">London, UK (GMT+0)</option>
+                                <option value="New York">New York, USA (EST GMT-5)</option>
+                                <option value="San Francisco">San Francisco, USA (PST GMT-8)</option>
+                                <option value="Sydney">Sydney, Australia (AEST GMT+10)</option>
+                                <option value="custom">-- Custom Coordinates --</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Custom Location inputs (hidden by default) -->
+                        <div id="k-custom-location" class="custom-loc-grid hidden">
+                            <div class="input-group">
+                                <label for="k-lat">Latitude</label>
+                                <input type="number" step="any" id="k-lat" value="28.6139" placeholder="e.g. 28.6139">
+                            </div>
+                            <div class="input-group">
+                                <label for="k-lon">Longitude</label>
+                                <input type="number" step="any" id="k-lon" value="77.2090" placeholder="e.g. 77.2090">
+                            </div>
+                            <div class="input-group">
+                                <label for="k-tz">Timezone Offset (hrs)</label>
+                                <input type="number" step="0.5" id="k-tz" value="5.5" placeholder="e.g. +5.5">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-cosmic">
+                            <span>Cast Kundali</span> <i class="fa-solid fa-dharmachakra"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Kundali Result Container -->
+                <div id="kundali-result" class="result-container hidden">
+                    <div class="profile-header-card glass-card">
+                        <span class="cosmic-date-badge" id="res-k-metadata"></span>
+                        <h3 id="res-k-header">Your Vedic Birth Chart</h3>
+                    </div>
+
+                    <div class="grid-layout">
+                        <!-- Chart Card -->
+                        <div class="glass-card chart-card-container">
+                            <div class="card-header">
+                                <i class="fa-solid fa-dharmachakra header-icon"></i>
+                                <h3>D-1 Rashi / Lagna Chart</h3>
+                            </div>
+                            <div class="chart-canvas">
+                                <!-- Dynamic North Indian SVG Kundali -->
+                                <svg width="320" height="320" viewBox="0 0 300 300" class="kundali-svg">
+                                    <defs>
+                                        <linearGradient id="glow-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#06b6d4" />
+                                            <stop offset="100%" stop-color="#a855f7" />
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Border -->
+                                    <rect x="5" y="5" width="290" height="290" fill="rgba(0,0,0,0.3)" stroke="url(#glow-grad)" stroke-width="2.5" rx="8" />
+                                    <!-- Diagonals -->
+                                    <line x1="5" y1="5" x2="295" y2="295" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+                                    <line x1="295" y1="5" x2="5" y2="295" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+                                    <!-- Inner Diamond -->
+                                    <polygon points="150,5 5,150 150,295 295,150" fill="none" stroke="url(#glow-grad)" stroke-width="2" />
+                                    
+                                    <!-- Sign Numbers in Houses (h1 to h12) -->
+                                    <text id="sign-h1" class="house-sign-text" x="150" y="48">1</text>
+                                    <text id="sign-h2" class="house-sign-text" x="78" y="20">2</text>
+                                    <text id="sign-h3" class="house-sign-text" x="20" y="78">3</text>
+                                    <text id="sign-h4" class="house-sign-text" x="48" y="152">4</text>
+                                    <text id="sign-h5" class="house-sign-text" x="20" y="228">5</text>
+                                    <text id="sign-h6" class="house-sign-text" x="78" y="286">6</text>
+                                    <text id="sign-h7" class="house-sign-text" x="150" y="260">7</text>
+                                    <text id="sign-h8" class="house-sign-text" x="222" y="286">8</text>
+                                    <text id="sign-h9" class="house-sign-text" x="280" y="228">9</text>
+                                    <text id="sign-h10" class="house-sign-text" x="252" y="152">10</text>
+                                    <text id="sign-h11" class="house-sign-text" x="280" y="78">11</text>
+                                    <text id="sign-h12" class="house-sign-text" x="222" y="20">12</text>
+
+                                    <!-- Planets list inside Houses -->
+                                    <text id="planets-h1" class="house-planet-text" x="150" y="98"></text>
+                                    <text id="planets-h2" class="house-planet-text" x="75" y="48"></text>
+                                    <text id="planets-h3" class="house-planet-text" x="48" y="78"></text>
+                                    <text id="planets-h4" class="house-planet-text" x="98" y="152"></text>
+                                    <text id="planets-h5" class="house-planet-text" x="48" y="228"></text>
+                                    <text id="planets-h6" class="house-planet-text" x="75" y="258"></text>
+                                    <text id="planets-h7" class="house-planet-text" x="150" y="208"></text>
+                                    <text id="planets-h8" class="house-planet-text" x="225" y="258"></text>
+                                    <text id="planets-h9" class="house-planet-text" x="252" y="228"></text>
+                                    <text id="planets-h10" class="house-planet-text" x="202" y="152"></text>
+                                    <text id="planets-h11" class="house-planet-text" x="252" y="78"></text>
+                                    <text id="planets-h12" class="house-planet-text" x="225" y="48"></text>
+                                </svg>
+                            </div>
+                            <div class="ayanamsa-caption">
+                                <strong>Lahiri Ayanamsa:</strong> <span id="res-k-ayanamsa"></span>
+                            </div>
+                        </div>
+
+                        <!-- Moon Sign & Nakshatra Details -->
+                        <div class="glass-card birth-elements-card">
+                            <div class="card-header">
+                                <i class="fa-solid fa-moon header-icon"></i>
+                                <h3>Major Vedic Alignments</h3>
+                            </div>
+                            
+                            <ul class="vedic-align-list">
+                                <li>
+                                    <span class="lbl">Ascendant (Lagna)</span>
+                                    <span class="val" id="res-k-lagna-val"></span>
+                                </li>
+                                <li>
+                                    <span class="lbl">Sun Sign (Rashi)</span>
+                                    <span class="val" id="res-k-sun-val"></span>
+                                </li>
+                                <li>
+                                    <span class="lbl">Moon Sign (Rashi)</span>
+                                    <span class="val" id="res-k-rashi-val"></span>
+                                </li>
+                                <li>
+                                    <span class="lbl">Birth Nakshatra</span>
+                                    <span class="val" id="res-k-nak-val"></span>
+                                </li>
+                                <li>
+                                    <span class="lbl">Nakshatra Ruler</span>
+                                    <span class="val" id="res-k-nak-ruler"></span>
+                                </li>
+                                <li>
+                                    <span class="lbl">Associated Deity</span>
+                                    <span class="val" id="res-k-nak-deity"></span>
+                                </li>
+                            </ul>
+                            
+                            <div class="vedic-interpretation-box">
+                                <h4>Astrological Significance</h4>
+                                <p id="res-k-interpretation"></p>
+                            </div>
+                        </div>
+
+                        <!-- Detailed Positions Table -->
+                        <div class="glass-card table-card col-span-2">
+                            <div class="card-header">
+                                <i class="fa-solid fa-table-list header-icon"></i>
+                                <h3>Planetary Longitudes & Placements (Nirayana)</h3>
+                            </div>
+                            <div class="table-container">
+                                <table class="vedic-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Body</th>
+                                            <th>Sidereal Longitude</th>
+                                            <th>Rashi (Sign)</th>
+                                            <th>Degree in Rashi</th>
+                                            <th>Nakshatra (Pada)</th>
+                                            <th>Nakshatra Lord</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="res-k-table-body">
+                                        <!-- Will be dynamically populated -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Vimshottari Mahadasha Table -->
+                        <div class="glass-card table-card col-span-2">
+                            <div class="card-header">
+                                <i class="fa-solid fa-hourglass-half header-icon"></i>
+                                <h3>Vimshottari Mahadasha (Major Periods)</h3>
+                            </div>
+                            <div class="table-container">
+                                <table class="vedic-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Dasha Lord</th>
+                                            <th>Duration</th>
+                                            <th>Start</th>
+                                            <th>End</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="res-k-dasha-body">
+                                        <!-- Will be dynamically populated -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Loading overlay -->
+        <div id="loader" class="loader-overlay hidden">
+            <div class="loader-content">
+                <i class="fa-solid fa-spinner fa-spin loader-spinner"></i>
+                <p>Consulting the Oracle...</p>
+            </div>
+        </div>
+
+        <!-- Error toast -->
+        <div id="error-toast" class="error-toast hidden">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span id="error-message"></span>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Stellaris Astrology. Handcrafted with Cosmic Energy.</p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
